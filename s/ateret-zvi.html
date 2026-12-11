@@ -319,8 +319,8 @@ function startLive(){ if(!navigator.geolocation) return status("הדפדפן ל�
   say("מתחילים. "+(R?instr(R.steps[0]):""));
   watch=navigator.geolocation.watchPosition(function(pos){ var p=[pos.coords.latitude,pos.coords.longitude];
       if(!live) return; if(!R){ FROM=p; fromLbl="המקום שלכם"; route(); } else follow(p); },
-    function(){ $("nNow").textContent="אין גישה למיקום. אשרו לדפדפן להשתמש במיקום ונסו שוב."; },
-    {enableHighAccuracy:true, maximumAge:3000, timeout:20000});
+    function(e){ if(e&&e.code===3) return; $("nNow").textContent=geoHelp(e?e.code:0); },
+    {enableHighAccuracy:true, maximumAge:5000, timeout:30000});
   if(map) map.setZoom(18);
 }
 function stopLive(arrived){ live=false; if(watch!=null) navigator.geolocation.clearWatch(watch); watch=null;
@@ -328,12 +328,29 @@ function stopLive(arrived){ live=false; if(watch!=null) navigator.geolocation.cl
   if(!arrived) $("nNow").classList.add("hidden"); }
 
 // ---- start points ----
-function locate(thenLive){ if(!navigator.geolocation) return status("הדפדפן לא נותן מיקום. כתבו כתובת במקום.","err");
+// precise GPS first, then approximate (network) location – indoors GPS often never answers (Android report 11.12.2026)
+function geoHelp(code){ var ua=navigator.userAgent||"";
+  if(/FBAN|FBAV|FB_IAB|Instagram|; wv\)/.test(ua)) return "📱 הדף נפתח בתוך אפליקציה שלא נותנת מיקום. לחצו על ⋮ (שלוש הנקודות) למעלה ובחרו \"פתח בכרום\" / \"פתח בדפדפן\", ונסו שוב.";
+  if(code===0) return "📱 הדפדפן הזה לא נותן מיקום. פתחו את הדף בכרום, או כתבו מאיפה יוצאים.";
+  if(code===1) return "🔒 הדפדפן חסום מלתת מיקום לאתר. באנדרואיד: לחצו על הסמל שליד הכתובת למעלה (🔒 או ⓘ) ← \"הרשאות\" ← \"מיקום\" ← \"אפשר\", ואז לחצו \"נסו שוב\". באייפון: הגדרות ← פרטיות ← שירותי מיקום ← ספארי/כרום ← \"בזמן השימוש\".";
+  if(code===2) return "📍 המיקום בטלפון כבוי. החליקו מלמעלה למטה במסך, הדליקו \"מיקום\", ולחצו \"נסו שוב\".";
+  return "📡 הטלפון לא מצא מיקום (קורה בתוך בניין). צאו ליד חלון ולחצו \"נסו שוב\", או כתבו מאיפה יוצאים.";
+}
+function locate(thenLive){
+  function ok(pos){ setFrom([pos.coords.latitude,pos.coords.longitude],"המקום שלכם"); if(thenLive) setTimeout(startLive,600); }
+  function bad(code){ var b=status(geoHelp(code)+" אפשר גם לכתוב מאיפה יוצאים (רחוב ומספר), או ללחוץ על המפה. ","err");
+    var r=el("button","nbtn","🔄 נסו שוב"); r.type="button"; r.onclick=function(){ locate(thenLive); }; b.appendChild(r);
+    // fallback: rough area from the internet connection; one tap on the map sets the exact start
+    var p=el("p",null,"👇 או פשוט לחצו על המפה בדיוק במקום שבו אתם נמצאים, ונחשב את הדרך משם."); p.style.margin="8px 0 0"; b.appendChild(p);
+    if(map) map.setZoom(15);
+    fetch("https://get.geojs.io/v1/ip/geo.json").then(function(x){ return x.json(); }).then(function(g){ var q=[+g.latitude,+g.longitude];
+      if(q[0] && map && m2(q,T)<20000) map.fitBounds(L.latLngBounds([q,T]).pad(.3),{maxZoom:15}); }).catch(function(){}); }
+  if(!navigator.geolocation) return bad(0);
   status("מאתרים את המיקום שלכם… (אשרו לדפדפן להשתמש במיקום)");
-  navigator.geolocation.getCurrentPosition(function(pos){ setFrom([pos.coords.latitude,pos.coords.longitude],"המקום שלכם");
-      if(thenLive) setTimeout(startLive,600); },
-    function(){ status("לא קיבלנו את המיקום שלכם. כתבו מאיפה אתם יוצאים (רחוב ומספר), או לחצו על המפה.","err"); $("nAddr").focus(); },
-    {enableHighAccuracy:true, timeout:15000, maximumAge:30000});
+  navigator.geolocation.getCurrentPosition(ok, function(e){ if(e&&e.code===1) return bad(1);
+    status("עוד רגע… מחפשים מיקום מקורב");
+    navigator.geolocation.getCurrentPosition(ok, function(e2){ bad(e2?e2.code:3); }, {enableHighAccuracy:false, timeout:25000, maximumAge:600000}); },
+    {enableHighAccuracy:true, timeout:10000, maximumAge:60000});
 }
 function geocode(q){ q=q.trim(); if(!q) return; if(!/קרי?ית|חיפה|ביאליק|מוצקין|כפר/.test(q)) q+=", קרית אתא";
   status("מחפשים את הכתובת…");
