@@ -6,7 +6,7 @@
 <meta property="og:title" content="🕍 בית מדרש &#x27;רעך כמוך&#x27; – קרית אתא">
 <meta property="og:description" content="בית מדרש &#x27;רעך כמוך&#x27;, דוד רמז 21: 1 שיעורי תורה · גבאי, ניווט ומניין קרוב">
 <meta property="og:url" content="https://www.kol-toda.co.il/ata-knesset/s/reacha-kamocha.html"><meta property="og:type" content="website"><meta property="og:site_name" content="הקול החמישי">
-<meta property="og:image" content="https://www.kol-toda.co.il/kol-toda-img-4/ata-knesset/s/og/reacha-kamocha.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image" content="https://www.kol-toda.co.il/ata-knesset/s/og/reacha-kamocha.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="https://www.kol-toda.co.il/icons/site-32.png">
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -29,6 +29,7 @@ a{color:var(--c2)}
 .chips span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700;backdrop-filter:blur(6px)}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .btn,.acts a{display:inline-flex;align-items:center;gap:6px;background:#fff;color:var(--deep);text-decoration:none;border-radius:999px;padding:9px 16px;font-weight:800;font-size:15px;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.acts a.wk{background:linear-gradient(135deg,#E8337A,#6D4BC4);color:#fff}
 .acts a.wa{background:#25D366;color:#fff}.acts a.wz{background:#33ccff;color:#06283d}
 .hcap{position:absolute;z-index:2;left:10px;bottom:8px;font-size:12px;color:rgba(255,255,255,.8);max-width:45%}
 .tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;background:rgba(245,243,238,.94);backdrop-filter:blur(8px);padding:10px 16px;border-bottom:1px solid var(--line);scrollbar-width:none}
@@ -85,11 +86,44 @@ a{color:var(--c2)}
 .sig a{font-weight:700}
 .hidden{display:none!important}
 @media (max-width:760px){.ch{grid-template-columns:1fr}.ch.alt figure{order:0}.ch figure{min-height:240px}.ch .tx{padding:16px 18px}.hcap{display:none}.card{padding:14px 15px}}
+/* walking guide (11.12.2026) */
+.nhelp{margin:0 0 10px;color:var(--ink2);font-size:16px}
+.nfrom{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 10px}
+.nfrom form{display:flex;flex:1 1 280px;gap:6px}
+.nfrom input{flex:1;min-width:0;font:inherit;font-size:16px;padding:9px 14px;border:2px solid #E7E0F7;border-radius:999px;outline:none}
+.nfrom input:focus{border-color:var(--c)}
+.nbtn,.nbtn2{font:inherit;font-weight:800;font-size:15.5px;border:0;border-radius:999px;padding:10px 18px;cursor:pointer;background:linear-gradient(135deg,#E8337A,#6D4BC4);color:#fff;box-shadow:0 6px 16px rgba(109,75,196,.28)}
+.nbtn2{background:var(--c2);box-shadow:none}
+.nbtn.wa{background:#25D366}.nbtn.stop{background:#c92a2a}
+.nstat{border-radius:14px;padding:9px 14px;margin:0 0 10px;background:#EEF4FB;color:var(--c2);font-weight:700}
+.nstat.err{background:#FFF0F0;color:#b02a37}.nstat.warn{background:#FFF8E1;color:#8a5a00}.nstat a{margin-right:6px}
+#nmap{width:100%;height:min(62vh,460px);border-radius:16px;border:3px solid #fff;box-shadow:0 0 0 2px #E7E0F7;z-index:1}
+.living #nmap{height:min(55vh,520px)}
+.ntip{font-size:13.5px;color:#7b8794;margin:6px 0 8px}
+.nctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
+.nspk{font-weight:700;color:var(--ink2);font-size:15px;display:inline-flex;gap:5px;align-items:center}
+.nnow{--k:#E8337A;position:sticky;top:52px;z-index:4;display:flex;gap:12px;align-items:center;background:#fff;border:3px solid var(--k);border-radius:18px;padding:10px 14px;margin:0 0 10px;box-shadow:0 10px 26px rgba(0,0,0,.15);font-size:17px}
+.nnow .ar{flex:none;width:54px;height:54px;border-radius:50%;background:var(--k);color:#fff;font-size:32px;display:grid;place-items:center}
+.nnow b{display:block;font-size:20px;line-height:1.3}.nnow small{display:block;color:var(--ink2);font-weight:800;font-size:16px}
+.nnow .rem{margin-right:auto;font-size:13px;color:#7b8794;white-space:nowrap}
+.nsteps{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.nst{--k:#6D4BC4;display:flex;gap:10px;align-items:center;background:#fff;border:1.5px solid #ECE8F6;border-right:6px solid var(--k);border-radius:14px;padding:8px 12px;cursor:pointer;transition:.15s}
+.nst:hover{background:#FAF8FF}.nst.on{background:color-mix(in srgb,var(--k) 12%,#fff);box-shadow:0 0 0 2px var(--k)}
+.nst .n{flex:none;width:28px;height:28px;border-radius:50%;background:var(--k);color:#fff;font-weight:900;font-size:14px;display:grid;place-items:center}
+.nst .ar{flex:none;font-size:26px;width:30px;text-align:center;color:var(--k);font-weight:900}
+.nst b{display:block;font-size:16.5px;line-height:1.35}.nst small{color:var(--ink2);font-size:14px}
+.nst.end{background:linear-gradient(135deg,#E7F6EE,#fff);border-right-color:#14866A}
+.nk-dest span{display:block;font-size:34px;line-height:46px;text-align:center;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
+.nk-tt{font-family:Heebo,Arial,sans-serif;font-weight:800;font-size:14px;color:var(--deep);border:2px solid var(--gold);border-radius:10px;direction:rtl}
+.nk-num b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font:900 13px Heebo,Arial;border:2.5px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.nk-me i{display:block;width:22px;height:22px;border-radius:50%;background:#1A73E8;border:4px solid #fff;box-shadow:0 0 0 0 rgba(26,115,232,.6);animation:nkp 1.8s infinite}
+@keyframes nkp{0%{box-shadow:0 0 0 0 rgba(26,115,232,.55)}100%{box-shadow:0 0 0 18px rgba(26,115,232,0)}}
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" defer></script>
 <script src="/ata-shiurim/promo.js?v=15" defer></script>
 <script async src="https://www.kol-toda.co.il/a.js"></script>
 </head><body>
-<header class="hero"><div class="in"><a class="crumb" href="../">🕍 בתי הכנסת בקרית אתא</a><h1>בית מדרש &#x27;רעך כמוך&#x27;</h1><div class="addr">📍 דוד רמז 21</div><div class="chips"><span>1 שיעורי תורה</span></div><div class="acts" id="acts"></div></div></header><nav class="tabs"><a href="#pr">🕍 תפילות</a><a href="#ls">📖 שיעורים</a><a href="#map">🗺️ מפה</a><a href="#near">🧭 בסביבה</a></nav><main class="wrap"><div id="next" class="next hidden"></div><section id="pr" class="card"><h2>🕍 זמני תפילות</h2><div id="prayers"></div></section><section id="ls" class="card"><h2>📖 שיעורי תורה</h2><div id="lessons"></div></section><section id="ppl" class="card"><h2>👤 אנשי קשר</h2><div id="contacts"></div></section><section id="story" class="card invite"><h2>📜 הסיפור של בית הכנסת</h2><p>מי ייסד את בית הכנסת? מתי נבנה? אילו רבנים ודמויות התפללו כאן? את הסיפור של <b>בית מדרש &#x27;רעך כמוך&#x27;</b> עוד לא כתבנו. יש לכם סיפור, זיכרון או תמונה ישנה?</p><a class="btn" href="https://wa.me/9720527139520?text=%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A1%D7%99%D7%A4%D7%95%D7%A8%20/%20%D7%AA%D7%9E%D7%95%D7%A0%D7%94%20%D7%99%D7%A9%D7%A0%D7%94%20%D7%A2%D7%9C%20%D7%91%D7%99%D7%AA%20%D7%94%D7%9B%D7%A0%D7%A1%D7%AA%20%D7%91%D7%99%D7%AA%20%D7%9E%D7%93%D7%A8%D7%A9%20%27%D7%A8%D7%A2%D7%9A%20%D7%9B%D7%9E%D7%95%D7%9A%27%20%D7%91%D7%A7%D7%A8%D7%99%D7%AA%20%D7%90%D7%AA%D7%90%3A%20">📩 שלחו לנו בוואטסאפ</a></section><section id="map" class="card"><h2>🗺️ איך מגיעים</h2><iframe loading="lazy" title="מפה" src="https://www.openstreetmap.org/export/embed.html?bbox=35.10813,32.805496000000005,35.11613,32.810496&layer=mapnik&marker=32.807996,35.11213"></iframe><div class="acts" id="acts2"></div></section><section id="near" class="card"><h2>🧭 בתי כנסת קרובים</h2><div class="nbs"><a class="nbx" href="sukkat-shalom.html"><b>סוכת שלום</b><span>רח&#x27; בורוכוב, פארק הרצל (ליד יד לבנים)</span><small>🚶 4 דק' הליכה</small></a><a class="nbx" href="miklat-zvi-israel.html"><b>בית הכנסת במקלט צבי ישראל</b><span>דוד רמז 14 (במקלט של בית הספר, מאחורי הספרייה העירונית)</span><small>🚶 4 דק' הליכה</small></a><a class="nbx" href="dudashvili.html"><b>דודאשוילי (הרב עמנואל)</b><span>דודאשוילי 34</span><small>🚶 4 דק' הליכה</small></a><a class="nbx" href="mishkan-moshe.html"><b>משכן משה</b><span>בורוכוב 1</span><small>🚶 5 דק' הליכה</small></a></div></section><div class="sig">📚 עוד חומרי לימוד על קרית אתא ועל תולדותיה – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/ata-toldot/">תולדות קרית אתא</a><br>המאגר המלא: <a href="https://www.kol-toda.co.il/">https://www.kol-toda.co.il/</a></div></main>
+<header class="hero"><div class="in"><a class="crumb" href="../">🕍 בתי הכנסת בקרית אתא</a><h1>בית מדרש &#x27;רעך כמוך&#x27;</h1><div class="addr">📍 דוד רמז 21</div><div class="chips"><span>1 שיעורי תורה</span></div><div class="acts" id="acts"></div></div></header><nav class="tabs"><a href="#pr">🕍 תפילות</a><a href="#ls">📖 שיעורים</a><a href="#map">🚶 איך מגיעים</a><a href="#near">🧭 בסביבה</a></nav><main class="wrap"><div id="next" class="next hidden"></div><section id="pr" class="card"><h2>🕍 זמני תפילות</h2><div id="prayers"></div></section><section id="ls" class="card"><h2>📖 שיעורי תורה</h2><div id="lessons"></div></section><section id="ppl" class="card"><h2>👤 אנשי קשר</h2><div id="contacts"></div></section><section id="story" class="card invite"><h2>📜 הסיפור של בית הכנסת</h2><p>מי ייסד את בית הכנסת? מתי נבנה? אילו רבנים ודמויות התפללו כאן? את הסיפור של <b>בית מדרש &#x27;רעך כמוך&#x27;</b> עוד לא כתבנו. יש לכם סיפור, זיכרון או תמונה ישנה?</p><a class="btn" href="https://wa.me/9720527139520?text=%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A1%D7%99%D7%A4%D7%95%D7%A8%20/%20%D7%AA%D7%9E%D7%95%D7%A0%D7%94%20%D7%99%D7%A9%D7%A0%D7%94%20%D7%A2%D7%9C%20%D7%91%D7%99%D7%AA%20%D7%94%D7%9B%D7%A0%D7%A1%D7%AA%20%D7%91%D7%99%D7%AA%20%D7%9E%D7%93%D7%A8%D7%A9%20%27%D7%A8%D7%A2%D7%9A%20%D7%9B%D7%9E%D7%95%D7%9A%27%20%D7%91%D7%A7%D7%A8%D7%99%D7%AA%20%D7%90%D7%AA%D7%90%3A%20">📩 שלחו לנו בוואטסאפ</a></section><section id="map" class="card"><h2>🚶 איך מגיעים ברגל</h2><div id="nWrap"><p class="nhelp">נדריך אתכם צעד אחר צעד: איפה לפנות ימינה, איפה שמאלה ובאיזה רחוב, עם מפה צבעונית. אפשר גם הדרכה קולית חיה תוך כדי הליכה.</p><div class="nfrom"><button type="button" id="nGo" class="nbtn">📍 מהמקום שבו אני נמצא</button><form id="nF"><input id="nAddr" placeholder="או כתבו מאיפה יוצאים: רחוב ומספר" autocomplete="street-address"><button class="nbtn2">חשבו מסלול</button></form></div><div id="nStat" class="nstat hidden"></div><div id="nSum" class="next hidden"></div><div id="nNow" class="nnow hidden"></div><div id="nmap" dir="ltr"></div><p class="ntip">💡 אפשר גם ללחוץ על המפה במקום שממנו יוצאים.</p><div class="nctl"><button type="button" id="nLive" class="nbtn hidden">▶️ הדרכה חיה תוך כדי הליכה</button><label class="nspk"><input type="checkbox" id="nSpk" checked> 🔊 הקראה בקול</label><button type="button" id="nShare" class="nbtn wa hidden">💬 שלחו את ההוראות בוואטסאפ</button></div><ol id="nSteps" class="nsteps"></ol></div><div class="acts" id="acts2"></div></section><section id="near" class="card"><h2>🧭 בתי כנסת קרובים</h2><div class="nbs"><a class="nbx" href="sukkat-shalom.html"><b>סוכת שלום</b><span>רח&#x27; בורוכוב, פארק הרצל (ליד יד לבנים)</span><small>🚶 4 דק' הליכה</small></a><a class="nbx" href="miklat-zvi-israel.html"><b>בית הכנסת במקלט צבי ישראל</b><span>דוד רמז 14 (במקלט של בית הספר, מאחורי הספרייה העירונית)</span><small>🚶 4 דק' הליכה</small></a><a class="nbx" href="dudashvili.html"><b>דודאשוילי (הרב עמנואל)</b><span>דודאשוילי 34</span><small>🚶 4 דק' הליכה</small></a><a class="nbx" href="mishkan-moshe.html"><b>משכן משה</b><span>בורוכוב 1</span><small>🚶 5 דק' הליכה</small></a></div></section><div class="sig">📚 עוד חומרי לימוד על קרית אתא ועל תולדותיה – חינם, במאגר הקול החמישי: <a href="https://www.kol-toda.co.il/ata-toldot/">תולדות קרית אתא</a><br>המאגר המלא: <a href="https://www.kol-toda.co.il/">https://www.kol-toda.co.il/</a></div></main>
 <script>var KN_DATA={"name": "בית מדרש 'רעך כמוך'", "item": {"name": "בית מדרש 'רעך כמוך'", "sk": "רעך כמוך", "addr": "דוד רמז 21", "contacts": [], "prayers": [], "lessons": [{"t": "בימים מסוימים · יום שלישי 19:30 – 21:30", "s": "שיח חברים, 'תומר דבורה' (תיקון המידות), גמרא", "r": "ר' משה גולדבראיך", "c": "054-7299520", "n": "", "cat": "שיעורי ערב", "w": false}], "ll": [32.807996, 35.11213, 1], "nusach": ""}};</script>
 <script>(function(){
 var S = KN_DATA.item, NAME = KN_DATA.name;
@@ -148,6 +182,7 @@ function render(s){
     nx.appendChild(b); nx.classList.remove("hidden"); } else nx.classList.add("hidden");
 }
 function actions(id){ var box=document.getElementById(id); if(!box) return; box.innerHTML="";
+  if(S.ll && id==="acts"){ var wk=el("a","wk","🚶 איך הולכים לכאן"); wk.href="#map"; box.appendChild(wk); }
   if(S.addr){ var a=el("a","wz","🚗 ניווט בווייז"); a.href=wazeUrl(S.addr); a.target="_blank"; a.rel="noopener"; box.appendChild(a); }
   var c=S.contacts.filter(function(x){ return (x.tel||"").replace(/\D/g,"").length>=9; })[0];
   if(c){ var t=el("a",null,"📞 "+(c.role||"גבאי")); t.href="tel:"+c.tel.replace(/\D/g,""); box.appendChild(t); }
@@ -159,6 +194,164 @@ fetch("/ata-knesset/list.json",{cache:"no-cache"}).then(function(r){ return r.js
   var f=all.filter(function(x){ return x.name===NAME; })[0]; if(f && JSON.stringify(f)!==JSON.stringify(S)){ S=f; render(S); actions("acts"); actions("acts2"); }
 }).catch(function(){});
 setInterval(function(){ render(S); }, 60000);
+})();
+</script>
+<script>// ---- walking guide to the synagogue (user 11.12.2026: "תדריך אותו ממש איך ללכת ימין שמאל... כולל מפה צבעונית") ----
+(function(){
+var S=KN_DATA.item, NAME=KN_DATA.name; if(!S.ll) return;
+var T=[S.ll[0],S.ll[1]], EXACT=!!S.ll[2];
+var COL=["#E8337A","#6D4BC4","#1A6FA8","#14866A","#F08C00","#C2255C","#0CA678","#7048E8","#D9480F","#1098AD"];
+var map=null, layer=null, me=null, R=null, watch=null, live=false, said={}, lastRe=0, FROM=null, fromLbl="";
+function $(i){ return document.getElementById(i); }
+function el(t,c,x){ var e=document.createElement(t); if(c) e.className=c; if(x!=null) e.textContent=x; return e; }
+function whenL(cb){ if(window.L) return cb(); var n=0, t=setInterval(function(){ if(window.L||++n>100){ clearInterval(t); if(window.L) cb(); } },100); }
+function m2(a,b){ var r=Math.PI/180, x=(b[1]-a[1])*r*Math.cos((a[0]+b[0])/2*r), y=(b[0]-a[0])*r; return 6371000*Math.sqrt(x*x+y*y); }
+function fmt(d){ return d<1000 ? Math.max(10,Math.round(d/10)*10)+" מטר" : (d/1000).toFixed(1)+' ק"מ'; }
+function say(t){ if(!$("nSpk") || !$("nSpk").checked || !window.speechSynthesis) return;
+  try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(t.replace(/[^֐-׿0-9\s,.'"-]/g," ")); u.lang="he-IL"; u.rate=1; speechSynthesis.speak(u); }catch(e){} }
+
+// ---- Hebrew instructions ----
+var MOD={"right":"פנו ימינה","left":"פנו שמאלה","slight right":"פנו קלות ימינה","slight left":"פנו קלות שמאלה",
+  "sharp right":"פנו בחדות ימינה","sharp left":"פנו בחדות שמאלה","straight":"המשיכו ישר","uturn":"הסתובבו לאחור"};
+var ARW={"right":"↱","left":"↰","slight right":"↗","slight left":"↖","sharp right":"↘","sharp left":"↙","straight":"⬆","uturn":"↶"};
+var DIR=["צפונה","לצפון-מזרח","מזרחה","לדרום-מזרח","דרומה","לדרום-מערב","מערבה","לצפון-מערב"];
+function street(n){ if(!n) return ""; return /^(רח'|רחוב|שד'|שדרות|שדרת|כיכר|ככר|סמטת|סמ'|דרך|מעלה|שביל|גשר|כביש)/.test(n) ? n : "רחוב "+n; }
+function instr(s){ var m=s.maneuver, md=m.modifier||"straight", st=street(s.name);
+  if(m.type==="depart"){ var nx=R&&R.steps&&R.steps.slice(1,4).filter(function(x){ return x.name && x.name!==s.name; })[0], nn=nx?street(nx.name):"";
+    return "צאו לדרך"+(st?" ב"+st:"")+(nn?" לכיוון "+nn:"")+" ("+DIR[Math.round((m.bearing_after||0)/45)%8]+")"; }
+  if(m.type==="arrive") return "הגעתם! "+NAME+(md==="right"?" נמצא מימינכם":md==="left"?" נמצא משמאלכם":" לפניכם")+(EXACT?"":" (המיקום בקירוב – חפשו את השלט)");
+  if(m.type==="roundabout"||m.type==="rotary"||m.type==="roundabout turn") return "בכיכר צאו ביציאה ה-"+(m.exit||1)+(st?" ל"+st:"");
+  if(m.type==="new name"||(m.type==="continue"&&md==="straight")) return "המשיכו ישר"+(st?" – עכשיו זה "+st:"");
+  var t=MOD[md]||"המשיכו";
+  if(m.type==="end of road") t="בסוף הרחוב "+t;
+  if(m.type==="fork") t="בפיצול "+t;
+  return t+(st?" ל"+st:"");
+}
+function arrow(s){ var m=s.maneuver; return m.type==="depart"?"🚶":m.type==="arrive"?"🕍":/round|rotary/.test(m.type)?"⟳":(ARW[m.modifier]||"⬆"); }
+// drop tiny zig-zags (under 6 m) into the next step so people don't get "turn right, turn left" for a curb
+function clean(steps){ var out=[]; steps.forEach(function(s,i){ if(i>0 && i<steps.length-1 && s.distance<6 && s.maneuver.type!=="arrive"){
+    var nx=steps[i+1]; nx.geometry.coordinates=s.geometry.coordinates.concat(nx.geometry.coordinates); nx.distance+=s.distance; nx.duration+=s.duration; return; } out.push(s); });
+  // sidewalk hopping: a slight bend / "continue" on the same street (or a short nameless bit) is not a real turn – fold it into the previous step
+  var res=[]; out.forEach(function(s,i){ var p=res[res.length-1], m=s.maneuver, md=m.modifier||"straight";
+    if(p && i<out.length-1 && m.type!=="roundabout" && m.type!=="rotary" && /^(straight|slight left|slight right)$/.test(md) &&
+       (s.name===p.name || (!s.name && s.distance<60) || (!s.name && s.distance<160 && out[i+1] && out[i+1].name===p.name) || (!p.name && p.maneuver.type!=="depart" && md==="straight"))){
+      if(!p.name && s.name) p.name=s.name;
+      p.geometry.coordinates=p.geometry.coordinates.concat(s.geometry.coordinates); p.distance+=s.distance; p.duration+=s.duration; return; }
+    res.push(s); }); return res; }
+
+// ---- map ----
+function initMap(){ if(map) return; map=L.map("nmap",{scrollWheelZoom:false, tap:true}).setView(T,17);
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19, attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(map);
+  L.marker(T,{icon:L.divIcon({className:"nk-dest",html:"<span>🕍</span>",iconSize:[46,46],iconAnchor:[23,42]}),zIndexOffset:900}).addTo(map)
+    .bindTooltip(NAME,{permanent:true,direction:"top",offset:[0,-40],className:"nk-tt"});
+  map.on("click",function(e){ if(!live) setFrom([e.latlng.lat,e.latlng.lng],"הנקודה שבחרתם במפה"); });
+}
+function meMark(p){ if(!me) me=L.marker(p,{icon:L.divIcon({className:"nk-me",html:"<i></i>",iconSize:[22,22],iconAnchor:[11,11]}),zIndexOffset:1000}).addTo(map); else me.setLatLng(p); }
+function draw(){ if(layer) map.removeLayer(layer); layer=L.layerGroup().addTo(map);
+  var all=[]; R.steps.forEach(function(s){ all=all.concat(s.geometry.coordinates.map(function(c){ return [c[1],c[0]]; })); });
+  L.polyline(all,{color:"#fff",weight:13,opacity:.95}).addTo(layer);
+  R.steps.forEach(function(s,i){ var pts=s.geometry.coordinates.map(function(c){ return [c[1],c[0]]; }); if(pts.length<2) return;
+    L.polyline(pts,{color:COL[i%COL.length],weight:7,opacity:1,lineCap:"round"}).addTo(layer); });
+  R.steps.forEach(function(s,i){ if(i===0||s.maneuver.type==="arrive") return; var c=s.maneuver.location;
+    L.marker([c[1],c[0]],{icon:L.divIcon({className:"nk-num",html:'<b style="background:'+COL[i%COL.length]+'">'+i+'</b>',iconSize:[26,26],iconAnchor:[13,13]})})
+      .addTo(layer).on("click",function(){ pick(i); }); });
+  meMark(FROM); map.fitBounds(L.latLngBounds(all).pad(.12));
+}
+
+// ---- route ----
+function status(t,cls){ var b=$("nStat"); b.className="nstat"+(cls?" "+cls:""); b.textContent=t; b.classList.toggle("hidden",!t); }
+function setFrom(p,lbl){ FROM=p; fromLbl=lbl; route(); }
+function route(quiet){ if(!FROM) return; var far=m2(FROM,T);
+  if(far>9000 && !quiet){ status("אתם במרחק "+fmt(far)+" מבית הכנסת – זה רחוק להליכה. כדאי לנסוע (כפתור ווייז למטה), ואת הקטע האחרון ללכת ברגל.","warn"); return; }
+  if(!quiet) status("מחשבים מסלול הליכה…");
+  fetch("https://routing.openstreetmap.de/routed-foot/route/v1/foot/"+FROM[1]+","+FROM[0]+";"+T[1]+","+T[0]+"?overview=false&geometries=geojson&steps=true")
+  .then(function(r){ return r.json(); }).then(function(d){
+    if(d.code!=="Ok"||!d.routes||!d.routes[0]) throw 0;
+    var rt=d.routes[0], st=clean(rt.legs[0].steps), cum=0;
+    st.forEach(function(s){ s.c0=cum; s.pts=s.geometry.coordinates.map(function(c){ return [c[1],c[0]]; }); cum+=s.distance; });
+    R={steps:st, dist:rt.distance, dur:rt.duration}; said={}; status(""); whenL(function(){ initMap(); draw(); }); list();
+    if(live) follow(FROM);
+  }).catch(function(){ status("לא הצלחנו לחשב מסלול כרגע. אפשר לנווט בגוגל מפות (הליכה): ","err");
+    var a=el("a",null,"פתחו ניווט הליכה ←"); a.href="https://www.google.com/maps/dir/?api=1&destination="+T[0]+","+T[1]+"&travelmode=walking"; a.target="_blank"; $("nStat").appendChild(a); });
+}
+function list(){ var box=$("nSteps"); box.innerHTML="";
+  var mins=Math.max(1,Math.round(R.dur/60)), sm=$("nSum"); sm.innerHTML="";
+  sm.appendChild(el("div","big","🚶 "+mins+" דק'")); var b=el("div"); b.appendChild(el("b",null,fmt(R.dist)+" הליכה עד "+NAME));
+  b.appendChild(el("small",null,"מ"+fromLbl+" · "+(R.steps.length-2)+" פניות · כל צבע במפה = שלב אחד ברשימה")); sm.appendChild(b); sm.classList.remove("hidden");
+  R.steps.forEach(function(s,i){ var li=el("li","nst"+(s.maneuver.type==="arrive"?" end":"")); li.id="nst"+i; li.style.setProperty("--k",COL[i%COL.length]);
+    li.appendChild(el("span","n",i===0?"▶":s.maneuver.type==="arrive"?"✓":String(i)));
+    li.appendChild(el("span","ar",arrow(s)));
+    var tx=el("span","tx"); tx.appendChild(el("b",null,instr(s)));
+    if(s.distance>0 && s.maneuver.type!=="arrive") tx.appendChild(el("small",null,"ולכו "+fmt(s.distance)+(s.name?" ב"+street(s.name):"")));
+    li.appendChild(tx); li.onclick=function(){ pick(i); }; box.appendChild(li); });
+  $("nLive").classList.remove("hidden"); $("nShare").classList.remove("hidden");
+}
+function pick(i){ var s=R.steps[i], c=s.maneuver.location; if(map) map.flyTo([c[1],c[0]],18,{duration:.6});
+  [].forEach.call(document.querySelectorAll(".nst.on"),function(x){ x.classList.remove("on"); }); $("nst"+i).classList.add("on");
+  if(!live) $("nmap").scrollIntoView({behavior:"smooth",block:"center"}); }
+
+// ---- live guidance ----
+function project(p){ var best={d:1e9}; R.steps.forEach(function(s,k){ for(var j=0;j<s.pts.length-1;j++){
+    var a=s.pts[j], b=s.pts[j+1], ab=m2(a,b), t=0;
+    if(ab>0){ var ax=(p[1]-a[1])*Math.cos(a[0]*Math.PI/180), ay=p[0]-a[0], bx=(b[1]-a[1])*Math.cos(a[0]*Math.PI/180), by=b[0]-a[0];
+      t=Math.max(0,Math.min(1,(ax*bx+ay*by)/(bx*bx+by*by))); }
+    var q=[a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t], d=m2(p,q);
+    if(d<best.d){ var along=s.c0; for(var z=0;z<j;z++) along+=m2(s.pts[z],s.pts[z+1]); best={d:d,k:k,along:along+ab*t}; } } }); return best; }
+function follow(p){ if(!R) return; meMark(p); var toT=m2(p,T), bn=$("nNow");
+  if(toT<25){ bn.innerHTML=""; bn.appendChild(el("b",null,"🎉 הגעתם ל"+NAME+"!")); var nx=$("next");
+    if(nx && !nx.classList.contains("hidden")) bn.appendChild(el("small",null,nx.textContent.replace(/^~?\d+:\d+/,"")));
+    if(!said.end){ said.end=1; say("הגעתם ל"+NAME); } stopLive(true); return; }
+  var pr=project(p);
+  if(pr.d>40 && Date.now()-lastRe>15000){ lastRe=Date.now(); bn.textContent="סטיתם מהמסלול – מחשבים מחדש…"; say("סטיתם מהמסלול, מחשבים מחדש"); FROM=p; fromLbl="המקום שלכם"; route(true); return; }
+  var k=pr.k, nx=R.steps[k+1]; if(!nx) return; var left=nx.c0-pr.along;
+  bn.innerHTML=""; bn.style.setProperty("--k",COL[(k+1)%COL.length]);
+  bn.appendChild(el("span","ar",arrow(nx))); var t=el("div"); t.appendChild(el("small",null,left<15?"עכשיו":"בעוד "+fmt(left)));
+  t.appendChild(el("b",null,instr(nx))); bn.appendChild(t);
+  bn.appendChild(el("span","rem",fmt(R.dist-pr.along)+" עד היעד"));
+  [].forEach.call(document.querySelectorAll(".nst.on"),function(x){ x.classList.remove("on"); }); var li=$("nst"+(k+1)); if(li) li.classList.add("on");
+  if(!said["a"+k]){ said["a"+k]=1; say((left>30?"בעוד "+fmt(left)+", ":"")+instr(nx)); }
+  else if(left<22 && !said["b"+k]){ said["b"+k]=1; say("עכשיו "+instr(nx)); }
+  map.panTo(p,{animate:true});
+}
+function startLive(){ if(!navigator.geolocation) return status("הדפדפן לא נותן מיקום. כתבו כתובת במקום.","err");
+  live=true; $("nLive").textContent="⏹ עצרו את ההדרכה"; $("nLive").classList.add("stop"); $("nNow").classList.remove("hidden");
+  $("nNow").textContent="מחפשים את המיקום שלכם…"; $("nWrap").classList.add("living"); $("nWrap").scrollIntoView({behavior:"smooth",block:"start"});
+  say("מתחילים. "+(R?instr(R.steps[0]):""));
+  watch=navigator.geolocation.watchPosition(function(pos){ var p=[pos.coords.latitude,pos.coords.longitude];
+      if(!live) return; if(!R){ FROM=p; fromLbl="המקום שלכם"; route(); } else follow(p); },
+    function(){ $("nNow").textContent="אין גישה למיקום. אשרו לדפדפן להשתמש במיקום ונסו שוב."; },
+    {enableHighAccuracy:true, maximumAge:3000, timeout:20000});
+  if(map) map.setZoom(18);
+}
+function stopLive(arrived){ live=false; if(watch!=null) navigator.geolocation.clearWatch(watch); watch=null;
+  $("nLive").textContent="▶️ הדרכה חיה תוך כדי הליכה"; $("nLive").classList.remove("stop"); $("nWrap").classList.remove("living");
+  if(!arrived) $("nNow").classList.add("hidden"); }
+
+// ---- start points ----
+function locate(thenLive){ if(!navigator.geolocation) return status("הדפדפן לא נותן מיקום. כתבו כתובת במקום.","err");
+  status("מאתרים את המיקום שלכם… (אשרו לדפדפן להשתמש במיקום)");
+  navigator.geolocation.getCurrentPosition(function(pos){ setFrom([pos.coords.latitude,pos.coords.longitude],"המקום שלכם");
+      if(thenLive) setTimeout(startLive,600); },
+    function(){ status("לא קיבלנו את המיקום שלכם. כתבו מאיפה אתם יוצאים (רחוב ומספר), או לחצו על המפה.","err"); $("nAddr").focus(); },
+    {enableHighAccuracy:true, timeout:15000, maximumAge:30000});
+}
+function geocode(q){ q=q.trim(); if(!q) return; if(!/קרי?ית|חיפה|ביאליק|מוצקין|כפר/.test(q)) q+=", קרית אתא";
+  status("מחפשים את הכתובת…");
+  fetch("https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=il&accept-language=he&viewbox=35.05,32.85,35.17,32.77&q="+encodeURIComponent(q))
+  .then(function(r){ return r.json(); }).then(function(d){ if(!d[0]) return status("לא מצאנו את הכתובת. נסו רק שם רחוב, או לחצו על המפה במקום שממנו יוצאים.","err");
+    setFrom([+d[0].lat,+d[0].lon], d[0].display_name.split(",").slice(0,2).join(",")); })
+  .catch(function(){ status("החיפוש לא עבד כרגע. לחצו על המפה במקום שממנו יוצאים.","err"); });
+}
+function shareTxt(){ var t="🚶 איך הולכים ל"+NAME+" (קרית אתא) – "+fmt(R.dist)+", כ-"+Math.max(1,Math.round(R.dur/60))+" דקות:\n";
+  R.steps.forEach(function(s,i){ t+=(i+1)+". "+instr(s)+(s.distance>0&&s.maneuver.type!=="arrive"?" ולכו "+fmt(s.distance):"")+"\n"; });
+  return t+"\nמפה והדרכה חיה: "+location.href.split("#")[0]+"#walk"; }
+
+whenL(initMap);
+$("nGo").onclick=function(){ locate(false); };
+$("nF").onsubmit=function(e){ e.preventDefault(); geocode($("nAddr").value); };
+$("nLive").onclick=function(){ live ? stopLive() : startLive(); };
+$("nShare").onclick=function(){ if(R) window.open("https://wa.me/?text="+encodeURIComponent(shareTxt()),"_blank"); };
+if(/^#walk/.test(location.hash)) setTimeout(function(){ $("map").scrollIntoView(); locate(false); },400);
 })();
 </script>
 </body></html>
