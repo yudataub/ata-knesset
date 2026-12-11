@@ -298,9 +298,9 @@ function project(p){ var best={d:1e9}; R.steps.forEach(function(s,k){ for(var j=
     var q=[a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t], d=m2(p,q);
     if(d<best.d){ var along=s.c0; for(var z=0;z<j;z++) along+=m2(s.pts[z],s.pts[z+1]); best={d:d,k:k,along:along+ab*t}; } } }); return best; }
 function follow(p){ if(!R) return; meMark(p); var toT=m2(p,T), bn=$("nNow");
-  if(toT<25){ bn.innerHTML=""; bn.appendChild(el("b",null,"🎉 הגעתם ל"+NAME+"!")); var nx=$("next");
+  if(toT<25){ bn.innerHTML=""; bn.appendChild(el("b",null,"🎉 הגעתם אל "+NAME+"!")); var nx=$("next");
     if(nx && !nx.classList.contains("hidden")) bn.appendChild(el("small",null,nx.textContent.replace(/^~?\d+:\d+/,"")));
-    if(!said.end){ said.end=1; say("הגעתם ל"+NAME); } stopLive(true); return; }
+    if(!said.end){ said.end=1; say("הגעתם אל "+NAME); } stopLive(true); return; }
   var pr=project(p);
   if(pr.d>40 && Date.now()-lastRe>15000){ lastRe=Date.now(); bn.textContent="סטיתם מהמסלול – מחשבים מחדש…"; say("סטיתם מהמסלול, מחשבים מחדש"); FROM=p; fromLbl="המקום שלכם"; route(true); return; }
   var k=pr.k, nx=R.steps[k+1]; if(!nx) return; var left=nx.c0-pr.along;
@@ -342,7 +342,7 @@ function geocode(q){ q=q.trim(); if(!q) return; if(!/קרי?ית|חיפה|ביא
     setFrom([+d[0].lat,+d[0].lon], d[0].display_name.split(",").slice(0,2).join(",")); })
   .catch(function(){ status("החיפוש לא עבד כרגע. לחצו על המפה במקום שממנו יוצאים.","err"); });
 }
-function shareTxt(){ var t="🚶 איך הולכים ל"+NAME+" (קרית אתא) – "+fmt(R.dist)+", כ-"+Math.max(1,Math.round(R.dur/60))+" דקות:\n";
+function shareTxt(){ var t="🚶 איך הולכים אל "+NAME+" (קרית אתא) – "+fmt(R.dist)+", כ-"+Math.max(1,Math.round(R.dur/60))+" דקות:\n";
   R.steps.forEach(function(s,i){ t+=(i+1)+". "+instr(s)+(s.distance>0&&s.maneuver.type!=="arrive"?" ולכו "+fmt(s.distance):"")+"\n"; });
   return t+"\nמפה והדרכה חיה: "+location.href.split("#")[0]+"#walk"; }
 
